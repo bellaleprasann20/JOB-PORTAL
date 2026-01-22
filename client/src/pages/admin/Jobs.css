@@ -1,0 +1,63 @@
+.admin-jobs-page {
+  padding: 40px 0;
+  min-height: 80vh;
+}
+
+.admin-jobs-page h1 {
+  margin-bottom: 30px;
+  color: var(--dark);
+}
+
+.jobs-table {
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+}
+
+.jobs-table table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+.jobs-table th,
+.jobs-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.jobs-table th {
+  background: var(--light);
+  font-weight: 600;
+  color: var(--dark);
+  white-space: nowrap;
+}
+
+.jobs-table td {
+  color: var(--text);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .jobs-table {
+    padding: 15px;
+  }
+
+  .jobs-table table {
+    min-width: 600px;
+  }
+
+  .jobs-table th,
+  .jobs-table td {
+    padding: 8px;
+    font-size: 13px;
+  }
+}

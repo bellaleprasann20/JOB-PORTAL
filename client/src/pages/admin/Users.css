@@ -1,0 +1,44 @@
+.users-page {
+  padding: 40px 0;
+  min-height: 80vh;
+}
+
+.users-page h1 {
+  margin-bottom: 30px;
+  color: var(--dark);
+}
+
+.users-table {
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: capitalize;
+  background: var(--light);
+  color: var(--primary);
+  border: 1px solid var(--border);
+}
+
+.status-badge.active {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status-badge.inactive {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
