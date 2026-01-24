@@ -10,6 +10,12 @@ import { toast } from 'react-toastify';
 import { FiMapPin, FiBriefcase, FiClock, FiDollarSign, FiCheckCircle, FiAward, FiTrendingUp } from 'react-icons/fi';
 import './JobDetails.css';
 
+// Import logos
+import googleLogo from '../../assets/logos/google.svg';
+import amazonLogo from '../../assets/logos/amazon.svg';
+import microsoftLogo from '../../assets/logos/microsoft.svg';
+import metaLogo from '../../assets/logos/meta.svg';
+
 const JobDetails = () => {
   const { id } = useParams();
   const { user } = useAuth();
@@ -21,11 +27,19 @@ const JobDetails = () => {
   const [applicationSuccess, setApplicationSuccess] = useState(false);
 
   const topCompanies = [
-    { name: 'Google', openRoles: 12, logo: 'https://logo.clearbit.com/google.com' },
-    { name: 'Amazon', openRoles: 25, logo: 'https://logo.clearbit.com/amazon.com' },
-    { name: 'Microsoft', openRoles: 8, logo: 'https://logo.clearbit.com/microsoft.com' },
-    { name: 'Meta', openRoles: 15, logo: 'https://logo.clearbit.com/meta.com' }
+    { name: 'Google', openRoles: 12, logo: googleLogo },
+    { name: 'Amazon', openRoles: 25, logo: amazonLogo },
+    { name: 'Microsoft', openRoles: 8, logo: microsoftLogo },
+    { name: 'Meta', openRoles: 15, logo: metaLogo }
   ];
+
+  // Company logos mapping
+  const companyLogos = {
+    'Google': googleLogo,
+    'Amazon': amazonLogo,
+    'Microsoft': microsoftLogo,
+    'Meta': metaLogo,
+  };
 
   const [formData, setFormData] = useState({
     name: user?.name || '',
@@ -149,8 +163,7 @@ const JobDetails = () => {
               <header className="job-header">
                 <div className="company-branding">
                   <img 
-                    src={`https://logo.clearbit.com/${job.company.toLowerCase().replace(/\s/g, '')}.com`} 
-                    onError={(e) => e.target.src = 'https://via.placeholder.com/60'} 
+                    src={companyLogos[job.company] || googleLogo}
                     alt="logo" 
                     className="company-logo" 
                   />

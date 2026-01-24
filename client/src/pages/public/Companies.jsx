@@ -5,6 +5,12 @@ import Footer from '../../components/common/Footer';
 import { FiMapPin, FiBriefcase, FiArrowRight } from 'react-icons/fi';
 import './Companies.css';
 
+// Import logos from assets
+import googleLogo from '../../assets/logos/google.svg';
+import amazonLogo from '../../assets/logos/amazon.svg';
+import microsoftLogo from '../../assets/logos/microsoft.svg';
+import metaLogo from '../../assets/logos/meta.svg';
+
 const Companies = () => {
   const navigate = useNavigate();
   const [selectedCompany, setSelectedCompany] = useState(null);
@@ -14,7 +20,7 @@ const Companies = () => {
     {
       id: 1,
       name: 'Google',
-      logo: 'https://logo.clearbit.com/google.com',
+      logo: googleLogo,
       description: 'A global technology leader in search, cloud, and AI',
       totalOpenings: 45,
       location: 'Mountain View, CA',
@@ -69,7 +75,7 @@ const Companies = () => {
     {
       id: 2,
       name: 'Amazon',
-      logo: 'https://logo.clearbit.com/amazon.com',
+      logo: amazonLogo,
       description: 'World\'s largest online retailer and cloud services provider',
       totalOpenings: 120,
       location: 'Seattle, WA',
@@ -124,7 +130,7 @@ const Companies = () => {
     {
       id: 3,
       name: 'Microsoft',
-      logo: 'https://logo.clearbit.com/microsoft.com',
+      logo: microsoftLogo,
       description: 'Leading technology company in software and cloud services',
       totalOpenings: 30,
       location: 'Redmond, WA',
@@ -170,7 +176,7 @@ const Companies = () => {
     {
       id: 4,
       name: 'Meta',
-      logo: 'https://logo.clearbit.com/meta.com',
+      logo: metaLogo,
       description: 'Social technology company behind Facebook, Instagram, and WhatsApp',
       totalOpenings: 15,
       location: 'Menlo Park, CA',

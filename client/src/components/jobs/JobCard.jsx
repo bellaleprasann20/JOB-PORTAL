@@ -2,8 +2,22 @@ import { useNavigate } from 'react-router-dom';
 import { FiMapPin, FiBriefcase, FiClock } from 'react-icons/fi';
 import './JobCard.css';
 
+// Import logos
+import googleLogo from '../../assets/logos/google.svg';
+import amazonLogo from '../../assets/logos/amazon.svg';
+import microsoftLogo from '../../assets/logos/microsoft.svg';
+import metaLogo from '../../assets/logos/meta.svg';
+
 const JobCard = ({ job }) => {
   const navigate = useNavigate();
+
+  // Company logos mapping
+  const companyLogos = {
+    'Google': googleLogo,
+    'Amazon': amazonLogo,
+    'Microsoft': microsoftLogo,
+    'Meta': metaLogo,
+  };
 
   const formatDate = (date) => {
     return new Date(date).toLocaleDateString('en-US', {
@@ -17,12 +31,20 @@ const JobCard = ({ job }) => {
     navigate(`/jobs/${job._id}`);
   };
 
+  // Get logo - use local if available, otherwise fallback to Clearbit
+  const getCompanyLogo = () => {
+    if (companyLogos[job.company]) {
+      return companyLogos[job.company];
+    }
+    return `https://logo.clearbit.com/${job.company.toLowerCase().replace(/\s/g, '')}.com`;
+  };
+
   return (
     <div className="job-card" onClick={handleViewDetails}>
       <div className="job-card-header">
         <div className="company-logo-small">
           <img 
-            src={`https://logo.clearbit.com/${job.company.toLowerCase().replace(/\s/g, '')}.com`} 
+            src={getCompanyLogo()} 
             onError={(e) => e.target.src = 'https://via.placeholder.com/50'}
             alt={job.company}
           />

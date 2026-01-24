@@ -7,6 +7,12 @@ import { toast } from 'react-toastify';
 import { FiCheckCircle, FiBriefcase, FiMapPin, FiDollarSign } from 'react-icons/fi';
 import './Apply.css';
 
+// Import logos
+import googleLogo from '../../assets/logos/google.svg';
+import amazonLogo from '../../assets/logos/amazon.svg';
+import microsoftLogo from '../../assets/logos/microsoft.svg';
+import metaLogo from '../../assets/logos/meta.svg';
+
 const Apply = () => {
   const { positionId } = useParams();
   const { user } = useAuth();
@@ -14,6 +20,14 @@ const Apply = () => {
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [applicationData, setApplicationData] = useState(null);
+
+  // Company logos mapping
+  const companyLogos = {
+    'Google': googleLogo,
+    'Amazon': amazonLogo,
+    'Microsoft': microsoftLogo,
+    'Meta': metaLogo,
+  };
 
   const [formData, setFormData] = useState({
     name: user?.name || '',
@@ -162,10 +176,9 @@ const Apply = () => {
                 </div>
                 <div className="job-info-item">
                   <img 
-                    src={`https://logo.clearbit.com/${applicationData.company.toLowerCase()}.com`}
+                    src={companyLogos[applicationData.company] || googleLogo}
                     alt={applicationData.company}
                     className="company-logo-mini"
-                    onError={(e) => e.target.src = 'https://via.placeholder.com/40'}
                   />
                   <div>
                     <span className="label">Company</span>
